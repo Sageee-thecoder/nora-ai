@@ -1,0 +1,4 @@
+## NORA AI ##
+# HOW TO SETUP NORA
+
+# 1. SIGNUP TO NORA AI

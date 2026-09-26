@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nora AI | Log In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Log In</h1>
+        <p>Please enter your credentials to access Nora AI.</p>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button id="loginButton" onclick="login()">Log In</button>
+        <p>Don't have an account? <a href="signup.html">Register here</a>.</p>
+    </div>
+</body>
+
+<script>
+    function login() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        // Fetch users data from JSON file
+        fetch('data/users.json')
+            .then(response => response.json())
+            .then(users => {
+                // Check if credentials match any user in the JSON file
+                const userFound = users.some(user => user.username === username && user.password === password);
+                
+                if (userFound) {
+                    // Redirect to chat page if credentials match
+                    window.location.href = './chat.html';
+                } else {
+                    // Show error message if credentials don't match
+                    alert('Invalid username or password');
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching users data:', error);
+                alert('An error occurred. Please try again.');
+            });
+    }
+</script>
+</body>
+</html>

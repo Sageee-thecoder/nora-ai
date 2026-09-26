@@ -1,0 +1,106 @@
+:root {
+    --primary-color: #3100ad;
+    --secondary-color: #ffffff;
+    --font-family: "Podkova", serif;
+}
+
+body {
+    background-image: url('assets/background.jpg');
+    background-size: cover;
+    background-position: center; /* Ensures background graphics scale nicely */
+    min-height: 100vh; 
+    margin: 0;
+    display: flex;
+    align-items: center; /* Centers the card vertically on the screen */
+    
+    /* Adds padding so the text card doesn't hit the screen edges */
+    padding-left: 10%; 
+    box-sizing: border-box;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Neatly aligns text, inputs, and button to the LEFT */
+    gap: 15px; /* Adds consistent spacing between each element */
+    max-width: 400px;
+}
+
+/* Fix text alignment to start from the left */
+h1, p {
+    color: #ffffff !important; 
+    font-family: var(--font-family);
+    transition: color 0.3s ease;
+    margin: 0; 
+    text-align: left; /* Changed from center to left */
+}
+
+button {
+    font-family: var(--font-family);
+    background-color: #534293;
+    border-radius: 5px;
+    border: 2px solid #2a1856; 
+    color: #ffffff; 
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 11.5rem;
+    height: 3rem;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+    background-color: #6552b4; 
+    transform: scale(1.05);
+}
+
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Neatly aligns text, inputs, and button to the LEFT */
+    gap: 15px; /* Adds consistent spacing between each element */
+    max-width: 400px;
+}
+
+#username, #password {
+    background: #2a1856; 
+    color: #ffffff; /* FIXED: Changed from #000000 to white so users can actually read what they type */
+    font-family: var(--font-family);
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid #534293; 
+    width: 11.5rem; /* FIXED: Matched the width of your button (11.5rem) so your layout alignment looks clean */
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* NEW: Gives users a nice visual cue when clicking inside an input box */
+#username:focus, #password:focus {
+    border-color: #9279f0;
+    box-shadow: 0 0 8px rgba(146, 121, 240, 0.4);
+}
+
+#signup{
+    font-family: "Podkova", serif;
+    background-color: #1f0a6dcc;
+    color : #9284ff;
+    border-radius: 5px;
+}
+#newUsername, #newPassword {
+    background: #2a1856; 
+    color: #ffffff; /* FIXED: Changed from #000000 to white so users can actually read what they type */
+    font-family: var(--font-family);
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid #534293; 
+    width: 11.5rem; /* FIXED: Matched the width of your button (11.5rem) so your layout alignment looks clean */
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}

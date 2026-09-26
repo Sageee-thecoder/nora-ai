@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nora AI | Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Register</h1>
+        <p>Please fill in the form to create an account.</p>
+        <input type="text" id="newUsername" placeholder="Username">
+        <input type="password" id="newPassword" placeholder="Password">
+        <button id="registerButton" onclick="register()">Register</button>
+        <p>Already have an account? <a href="login.html">Log in here</a>.</p>
+    </div>
+
+    <script>
+        function register() {
+            const newUsername = document.getElementById('newUsername').value.trim();
+            const newPassword = document.getElementById('newPassword').value.trim();
+
+            if (!newUsername || !newPassword) {
+                alert('Please enter both username and password.');
+                return;
+            }
+
+            fetch('http://localhost:5000/api/signup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username: newUsername, password: newPassword })
+            })
+            .then(async response => {
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.message || 'Unable to create account.');
+                }
+                return data;
+            })
+            .then(() => {
+                alert('Registration successful! You can now log in.');
+                window.location.href = 'login.html';
+            })
+            .catch(error => {
+                console.error('Registration error:', error);
+                alert(error.message || 'An error occurred. Please try again.');
+            });
+        }
+    </script>
+</body>
+</html>
