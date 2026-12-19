@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nora</string>
+    <string name="accessibility_label">Nora Assistant</string>
+    <string name="accessibility_description">Lets Nora tap, swipe, type, and read the screen so it can carry out tasks you ask for by voice.</string>
+</resources>
